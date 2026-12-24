@@ -16,6 +16,8 @@ Or tell your AI: "Take back your last change."
 
 Changes you make in other assets in the meantime stay. If your changes are in the same assets, you are told before anything is overwritten.
 
+The same goes for several AI chats that work in one project. "Take back your last change" takes back the last change of the chat you say it to, not what another chat did since. After a restart of your AI client the chat counts as a new one. It then tells you the number of the restore point instead of taking it back by itself.
+
 ## Limits
 
 - **It is no replacement for version control.** Use Git or Perforce as before.
