@@ -3,18 +3,17 @@
 <head>
 <meta charset="utf-8">
 <title>eXe Agent for Unreal Engine</title>
-<meta name="claude:search" content="Product page of eXe Agent, an editor plugin for Unreal Engine 5.8 and 5.9 that lets an AI play the game, see which Blueprint nodes ran and take changes back. Dark page with real pictures from the editor, a video, the eight tools, setup steps, limits and common questions.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="eXe Agent lets your AI play your Unreal game, see which Blueprint nodes ran and take its changes back, also after saving, deleting or a restart.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="description" content="Stop testing for your AI. eXe Agent lets it play your Unreal game, see why something fails, fix it, prove it and take changes back.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..900&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0B1324;--deep:#070C18;--panel:#121D33;--line:#263655;--ink:#E9EEF6;--sub:#AEBCD4;--blue:#4C8DFF;--amber:#FFB454}
+:root{color-scheme:dark;--bg:#0B1324;--deep:#070C18;--panel:#121D33;--line:#263655;--ink:#E9EEF6;--sub:#AEBCD4;--blue:#4C8DFF;--amber:#FFB454;--good:#7BE0A6}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,"Segoe UI",sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
-h1{font-size:clamp(36px,5.2vw,68px);line-height:1.04;letter-spacing:-.035em;font-weight:700;max-width:13ch;text-wrap:balance}
-h2{font-size:clamp(28px,3.4vw,44px);line-height:1.1;letter-spacing:-.028em;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(46px,7.4vw,112px);line-height:.96;letter-spacing:-.03em;word-spacing:.06em;font-weight:900}h1 span{display:block}h1 span+span{color:var(--good)}
+h2{font-size:clamp(28px,3.4vw,44px);line-height:1.1;letter-spacing:-.028em;font-weight:800;text-wrap:balance}
 h3{font-size:20px;line-height:1.3;font-weight:600}
 a{color:#8DB6FF;text-underline-offset:3px}a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
 img,video{display:block;width:100%;height:auto}
@@ -28,8 +27,9 @@ nav a{color:var(--ink);text-decoration:none;font-size:16px;padding-block:8px}nav
 .btn.ghost{background:rgba(11,19,36,.6);color:var(--ink);box-shadow:inset 0 0 0 1.5px #5B7099}.btn.ghost:hover{background:#1A2947}
 .row{display:flex;flex-wrap:wrap;gap:12px}
 .hero{position:relative;min-height:min(820px,92vh);display:flex;align-items:flex-end;isolation:isolate}
-.hero>img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:70% 50%;z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,19,36,.93),rgba(11,19,36,.62) 45%,rgba(11,19,36,.05) 78%),linear-gradient(0deg,#0B1324,transparent 34%)}
+.hero{background:#000A22}.hero>img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:100% 50%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#000A22 20%,rgba(0,10,34,.55) 46%,transparent 60%),linear-gradient(0deg,#070C18,transparent 22%)}
+.herostats{display:flex;flex-wrap:wrap;gap:12px 36px;align-items:flex-end}.herostats .hs{display:grid;line-height:.9}.herostats b{font-size:clamp(64px,9vw,128px);font-weight:900;letter-spacing:-.03em;white-space:nowrap}.herostats .hs>span{font-size:clamp(22px,2.6vw,36px);font-weight:850;letter-spacing:-.02em;margin-top:6px}.herostats em{display:grid;gap:2px;font-style:normal;font-size:clamp(13px,1.15vw,16px);font-weight:650;line-height:1.3;color:#E9EEF6;margin-top:12px;max-width:340px}.herostats .a b{color:#FFB454;text-shadow:0 0 40px rgba(255,180,84,.45)}.herostats .g b{color:#7BE0A6;text-shadow:0 0 40px rgba(123,224,166,.4)}.herostat-note{font-size:15px;line-height:1.45;color:#B4C2D9;max-width:640px}.herostat-note a{color:#A9C8FF}
 .hero .in{display:grid;gap:24px;padding-block:130px clamp(40px,6vw,84px)}
 .facts{display:flex;flex-wrap:wrap;gap:6px 26px;color:#D3DDEC;font-size:16px}
 .film{border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 40px 90px -30px #000;background:#000}
@@ -49,33 +49,58 @@ code{font-family:"JetBrains Mono",Consolas,monospace;font-size:.93em}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;counter-reset:n}.how li{display:grid;gap:8px;align-content:start;border-top:3px solid var(--blue);padding-top:18px}
 details{border-top:1px solid var(--line);padding-block:6px}details:last-child{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;font-weight:600;font-size:18px;padding-block:14px;list-style-position:outside}details p{color:var(--sub);padding-bottom:18px;max-width:74ch}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.vs>div{border:2px solid var(--amber);border-radius:18px;padding:clamp(22px,3vw,40px);display:grid;gap:12px;background:var(--bg)}.vs>.yes{border-color:var(--good)}
+.vs h3{font-size:clamp(28px,3vw,40px);font-weight:850;letter-spacing:-.022em;color:var(--amber)}.vs .yes h3,.vs .yes strong{color:var(--good)}.vs strong{color:var(--amber);font-size:19px;padding-top:8px}
+.vs ol{display:grid;gap:10px;counter-reset:v}.vs li{counter-increment:v;display:flex;gap:16px;background:rgba(233,238,246,.06);border-radius:12px;padding:14px 18px;font-size:18px;font-weight:600}.vs li::before{content:counter(v);color:var(--amber);font-weight:800}.vs .yes li::before{color:var(--good)}.vs .yes li+li{background:rgba(76,141,255,.17)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.nums li{display:grid;gap:8px;align-content:start}.nums b{font-size:clamp(56px,7vw,104px);font-weight:900;letter-spacing:-.03em;line-height:.95;white-space:nowrap}.nums b small{font-size:.38em;letter-spacing:-.02em;font-weight:800;margin-left:.3em}.nums h3{color:var(--good)}
+.btn.buy{background:var(--amber);color:#0B1324;font-size:18px;font-weight:750}.btn.buy:hover{background:#FFC67C}
 footer{background:var(--deep);padding-block:44px;color:var(--sub);font-size:15px}footer .in{display:grid;gap:16px}footer ul{display:flex;flex-wrap:wrap;gap:8px 26px}
 @media(max-width:860px){.steps li,.steps li:nth-child(even),.two{grid-template-columns:minmax(0,1fr)}.steps li:nth-child(even) figure{order:0}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.how{grid-template-columns:minmax(0,1fr)}
-.hero::after{background:linear-gradient(0deg,#0B1324 18%,rgba(11,19,36,.8) 62%,rgba(11,19,36,.35))}nav .in{gap:6px 18px}nav a:not(.logo){font-size:15px}}
+.hero{min-height:0}.hero>img{height:auto;inset:64px 0 auto;aspect-ratio:1.25;object-position:100% 50%}.hero .in{padding-top:calc(64px + 72vw)}.hero::after{background:linear-gradient(0deg,#070C18 30%,rgba(0,10,34,.75) 52%,transparent 66%)}.vs{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:minmax(0,1fr)}nav .in{gap:6px 18px}nav a:not(.logo){font-size:15px}nav a[href="#faq"]{display:none}}
 @media(max-width:480px){.tools{grid-template-columns:minmax(0,1fr)}.logo{width:100%}}
+#measured h2{word-spacing:.12em;letter-spacing:-.015em}
 </style>
 </head>
 <body>
 <nav><div class="in">
   <a class="logo" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#4C8DFF" d="M17.020 19h13L33 23.090 44 8h13L33 40.910z"/><path fill="#E9EEF6" d="M23.720 35.820 9 56h13l8.220-11.270zM42.280 35.820 57 56H44l-8.220-11.270z"/></svg><span><b>eXe</b> Agent</span></a>
-  <a href="#door">What it does</a><a href="#start">Set up</a><a href="#faq">Questions</a><a href="https://github.com/exeloading/eXe-Agent-Docs">Docs</a>
+  <a href="#why">Why eXe</a><a href="#door">What it does</a><a href="#start">Set up</a><a href="#faq">Questions</a><a href="https://github.com/exeloading/eXe-Agent-Docs">Docs</a>
 </div></nav>
 
-<header class="hero" id="top"><img src="assets/site/arena_hero.jpg" alt="Dark arena in Unreal Engine with blue light strips, the player character in front of a large door">
+<header class="hero" id="top"><img src="assets/site/held.jpg" alt="Illustration: a white robot with a camera eye holds a controller and plays a small game level">
   <div class="in">
-    <h1>Eyes, a controller and a rewind button for your AI</h1>
-    <p class="lead">Your AI writes Blueprints and C++. eXe Agent lets it play the game, see which Blueprint nodes really ran, and take its changes back. Also after saving, deleting or a restart.</p>
-    <div class="row"><a class="btn" href="https://www.fab.com/listings/944bc89b-c0b2-4d7c-8b1f-75d2fde9d2a4">Get it on Fab</a><a class="btn ghost" href="#film">Watch the video</a></div>
-    <p class="facts"><span>Unreal Engine 5.8 and 5.9</span><span>Windows</span><span>You bring your own AI</span><span>No eXe account</span></p>
+    <h1><span>Build faster.</span><span>Build cheaper.</span></h1>
+    <div class="herostats"><div class="hs a"><b>2.9×</b><span>FASTER</span><em><span>2.9× vs AI alone</span><span>1.9× vs AI with Epic's Unreal tools</span></em></div><div class="hs g"><b>44%</b><span>CHEAPER</span><em><span>Lower AI cost:<br>44% vs AI with Epic's Unreal tools</span><span>40% vs AI alone</span></em></div></div><p class="herostat-note">AI alone = Claude Code without Unreal tools. Our own test: 2 tasks, 3 runs each per setup, averages. Claude Sonnet 5.6, Unreal Engine 5.9. AI cost at API list price (not the price of eXe Agent). <a href="#measured">Details</a></p>
+    <p class="lead">Stop testing for your AI. With eXe Agent it plays your Unreal game itself, sees why something fails, fixes it and proves that it works.</p>
+    <div class="row"><a class="btn buy" href="https://www.fab.com/listings/944bc89b-c0b2-4d7c-8b1f-75d2fde9d2a4">Get it on Fab</a><a class="btn ghost" href="#film">Watch 32 seconds</a></div>
+    <p class="facts"><span>Buy once, no subscription</span><span>Uses the AI you already have</span><span>Unreal Engine 5.8 and 5.9, Windows</span></p>
   </div>
 </header>
 
 <section class="band deep" id="film"><div class="in">
-  <div class="top"><h2>One real bug, from start to finish</h2><p class="sub">Recorded in Unreal Engine 5.9. The level is ours and we put the bug there on purpose. Waiting times are shortened.</p></div>
+  <div class="film"><video controls preload="none" playsinline poster="assets/site/trailer.jpg" src="assets/site/trailer.mp4"></video></div>
+</div></section>
+
+<section class="band" id="why"><div class="in">
+  <div class="top"><h2>Every round costs you time and tokens. Skip them.</h2><p class="sub">Writing code is quick for an AI. Finding out that it does not work is the slow part, and that part was yours.</p></div>
+  <div class="vs"><div><h3>AI on its own</h3><ol><li>Your AI writes it and says “fixed”</li><li>You press Play. It still fails.</li><li>You explain what happened</li><li>It guesses again. Back to 1.</li></ol><strong>You pay for every round.</strong></div>
+  <div class="yes"><h3>AI with eXe</h3><ol><li>Your AI writes it</li><li>Your AI plays the game itself</li><li>X-ray shows it why something fails</li><li>It fixes, plays again and measures</li></ol><strong>You get a result tested in the running game.</strong></div></div>
+</div></section>
+<section class="band deep" id="measured"><div class="in"><div class="top"><h2>Same AI. Same tasks. Measured.</h2></div><ul class="nums"><li><b style="font-size:clamp(40px,4.6vw,64px)">2.9×</b><h3>FASTER</h3><p class="sub">2.9× vs AI alone · 1.9× vs AI with Epic's Unreal tools. 2.9 minutes per task instead of 8.2 with AI alone.</p></li><li><b style="font-size:clamp(40px,4.6vw,64px)">44%</b><h3>CHEAPER</h3><p class="sub">Lower AI cost: 44% vs AI with Epic's Unreal tools · 40% vs AI alone. At API list price, not the price of eXe Agent.</p></li><li><b style="font-size:clamp(40px,4.6vw,64px)">2.6×</b><h3>FEWER TOKENS</h3><p class="sub">Tokens are what the AI is billed for. 2.6× fewer than AI alone. On the larger of the two tasks the speed lead over Epic's tools was smaller: 1.4×.</p></li></ul><p class="sub" style="margin-top:28px">AI alone = Claude Code without Unreal tools. Our own test: 2 tasks, 3 runs each per setup, averages (Claude Sonnet 5.6, Unreal Engine 5.9, Claude Code 2.1.354, December 2026). AI cost at API list price (not the price of eXe Agent), shown relative to AI alone. All setups solved all tasks. That is why we claim speed and cost, not better results.</p></div></section>
+<section class="band deep" id="runs"><div class="in">
+  <div class="top"><h2>One prompt each. Real recorded runs.</h2></div>
+  <ul class="nums"><li><b>43<small>seconds</small></b><h3>Bug found, fixed and proven</h3><p class="sub">A door that did not open, without any error message. We had built the bug in on purpose.</p></li>
+  <li><b>93<small>seconds</small></b><h3>A dash, built and tested</h3><p class="sub">Dash on Q, two seconds of cooldown, shown on the screen. The AI jumped the pit itself to check it.</p></li>
+  <li><b>1<small>undo</small></b><h3>19 changes taken back</h3><p class="sub">A small wave game from one prompt, then one undo. All 264 project files were identical again.</p></li></ul>
+  <p class="sub" style="margin-top:28px">Single runs with Claude Code in small test projects of our own. Your times depend on your project and your AI.</p>
+</div></section>
+
+<section class="band" id="bug"><div class="in">
+  <div class="top"><h2>One real bug, from start to finish</h2><p class="sub">Two minutes, recorded in Unreal Engine 5.9. Waiting times are shortened.</p></div>
   <div class="film"><video controls preload="none" playsinline poster="assets/site/titel.jpg" src="assets/site/eXeAgent_1080p.mp4"></video></div>
 </div></section>
 
-<section class="band" id="door"><div class="in">
+<section class="band deep" id="door"><div class="in">
   <div class="top"><h2>It compiles. The door stays shut.</h2><p class="sub">A Blueprint without errors can still be wrong. This is how an AI finds out with eXe Agent.</p></div>
   <ol class="steps">
     <li><div><h3>It plays the level</h3><p class="sub">Real keys, real mouse, real clicks on your UI. Game time stands still while the AI thinks, so it can look at one moment as long as it needs and go on from there.</p></div><figure><img src="assets/site/g2_play.jpg" loading="lazy" alt="The character walks onto the pressure plate, the door does not move"></figure></li>
@@ -84,14 +109,14 @@ footer{background:var(--deep);padding-block:44px;color:var(--sub);font-size:15px
   </ol>
 </div></section>
 
-<section class="band deep" id="rewind"><div class="in two">
-  <div><h2>Take it back, even tomorrow</h2><p class="sub">Every step of the AI that changes something is a restore point. Ctrl+Z ends when you save, delete or close the editor. Restore points do not.</p>
+<section class="band" id="rewind"><div class="in two">
+  <div><h2>Wrong change? Take it back, even tomorrow</h2><p class="sub">Every step of the AI that changes something is a restore point. Ctrl+Z ends when you save, delete or close the editor. Restore points do not.</p>
     <ul class="list"><li><b>What changed</b> shows the differences.</li><li><b>Take back to here</b> restores the files, reloads the assets and removes what was new.</li><li>Taking back is a restore point too, so you can undo the undo.</li><li>Changes you made yourself are kept. If they are in the same assets, you are told before anything is overwritten.</li></ul>
     <p class="sub">This is no replacement for version control. Use Git or Perforce as before.</p></div>
   <figure class="film"><img src="assets/site/g4_rewind.jpg" loading="lazy" alt="The window eXe Agent with the list of restore points"></figure>
 </div></section>
 
-<section class="band"><div class="in two">
+<section class="band deep"><div class="in two">
   <div><h2>Useful without any AI</h2><p class="sub">A play test is a short text in the folder <code>ExeTests</code> of your project. One click plays it and tells you what is no longer as it was.</p>
     <ul class="list"><li><b>Play tests</b> with one click</li><li><b>X-ray</b> after you played: which events and functions ran, how often, which never did</li><li><b>Restore points</b> for what was changed in the editor</li><li><b>Project overview</b> and <b>unused assets</b></li></ul></div>
 <pre><code>game.hold("W", 1.0)
@@ -101,8 +126,8 @@ exe.expect("the character jumps", game.pawn.velocity.z, "&gt; 100")
 game.look("in the air")</code></pre>
 </div></section>
 
-<section class="band deep"><div class="in">
-  <div class="top"><h2>Eight tools, not eight hundred</h2><p class="sub">Your AI reads every tool it is given, with every request. So there are few, and each does a lot. Epic's own free AI tools are used too when they are switched on in your project.</p></div>
+<section class="band"><div class="in">
+  <div class="top"><h2>Eight tools, not eight hundred</h2><p class="sub">Tools cost tokens: your AI reads every tool it is given. So there are few, and each does a lot. Epic's own free AI tools are used too when they are switched on in your project.</p></div>
   <ul class="tools">
     <li><code>play</code><p>Plays the real game: keys, mouse, clicks, waiting for conditions, measuring, pictures.</p></li>
     <li><code>undo</code><p>Lists what was changed and takes it back, also after a crash or a restart.</p></li>
@@ -115,18 +140,18 @@ game.look("in the air")</code></pre>
   </ul>
 </div></section>
 
-<section class="band" id="start"><div class="in">
+<section class="band deep" id="start"><div class="in">
   <div class="top"><h2>Set up in three steps</h2></div>
   <ol class="how"><li><h3>Install</h3><p class="sub">Install eXe Agent from Fab, tick it under Edit, Plugins and restart the editor.</p></li><li><h3>Connect</h3><p class="sub">Press Connect next to your AI in the window eXe Agent. That adds one entry to its configuration and a short guide to your project folder. Remove takes both out again.</p></li><li><h3>Ask</h3><p class="sub">Start Claude Code or Codex in the project folder and ask: “Play the open level for ten seconds and tell me what happens.”</p></li></ol>
 </div></section>
 
-<section class="band deep"><div class="in two">
+<section class="band"><div class="in two">
   <div><h2>What stays yours</h2><ul class="list"><li><b>No eXe account and no eXe server.</b> The plugin sends nothing to us or to anybody else.</li><li><b>Only on your computer.</b> It listens on 127.0.0.1 and only for programs that know the password of this editor session.</li><li><b>Your AI, your account.</b> What your AI reads goes to its provider, just like the files it reads by itself. The provider bills you directly.</li></ul></div>
   <div><h2>What it does not do</h2><ul class="list no"><li><b>There is no AI in it.</b> You need your own, for example Claude Code or Codex.</li><li><b>Windows only,</b> and only Unreal Engine 5.8 and 5.9.</li><li><b>It does not replace version control.</b></li><li><b>New C++ classes and functions</b> need a full build with the editor closed. The AI gets the exact commands.</li><li><b>An AI can still be wrong.</b> eXe Agent shows what was measured. It does not promise a result.</li></ul></div>
 </div></section>
 
-<section class="band" id="faq"><div class="in"><div class="top"><h2>Questions</h2></div>
-  <details open><summary>Epic has free AI tools. Why this one?</summary><p>Use both. Epic gives your AI many tools to change things. eXe Agent uses them when they are switched on, and adds play tests with measured results, X-ray for Blueprints and restore points that survive saving, deleting and a restart.</p></details>
+<section class="band deep" id="faq"><div class="in"><div class="top"><h2>Questions</h2></div>
+  <details open><summary>Epic has free AI tools. Why pay for this one?</summary><p>Because the expensive part is not writing code, it is finding out why it does not work. Use both. Epic gives your AI many tools to change things. eXe Agent uses them when they are switched on, and adds play tests with measured results, X-ray for Blueprints and restore points that survive saving, deleting and a restart.</p></details>
   <details><summary>What does it cost?</summary><p>You pay for the plugin once on Fab. We charge nothing after that. Your AI runs on your own account and its provider bills you.</p></details>
   <details><summary>Can the AI break my project?</summary><p>An AI can always do something you did not want. That is what the restore points are for. Scripts of the AI can do what you can do in Unreal's Python console, so keep using version control.</p></details>
   <details><summary>Do I need Python or Node.js?</summary><p>No. The plugin uses the Python that comes with Unreal.</p></details>
@@ -134,7 +159,7 @@ game.look("in the air")</code></pre>
   <details><summary>Where do I get help?</summary><p>On <a href="https://discord.gg/ebW7kKCC25">Discord</a>, in the <a href="https://github.com/exeloading/eXe-Agent-Docs">documentation</a> or by email: exeagent.support@gmail.com</p></details>
 </div></section>
 
-<section class="band deep"><div class="in top" style="margin-bottom:0"><h2>Let your AI try the door itself</h2><div class="row"><a class="btn" href="https://www.fab.com/listings/944bc89b-c0b2-4d7c-8b1f-75d2fde9d2a4">Get eXe Agent on Fab</a><a class="btn ghost" href="https://discord.gg/ebW7kKCC25">Join the Discord</a></div></div></section>
+<section class="band"><div class="in top" style="margin-bottom:0"><h2>Stop testing for your AI</h2><p class="sub">Buy it once and use it with the Claude Code or Codex plan you already have.</p><div class="row"><a class="btn buy" href="https://www.fab.com/listings/944bc89b-c0b2-4d7c-8b1f-75d2fde9d2a4">Get eXe Agent on Fab</a><a class="btn ghost" href="https://discord.gg/ebW7kKCC25">Join the Discord</a></div></div></section>
 
 <footer><div class="in"><ul><li><a href="https://www.fab.com/listings/944bc89b-c0b2-4d7c-8b1f-75d2fde9d2a4">Fab</a></li><li><a href="https://github.com/exeloading/eXe-Agent-Docs">Documentation</a></li><li><a href="https://discord.gg/ebW7kKCC25">Discord</a></li><li>exeagent.support@gmail.com</li></ul>
 <p>© 2026 eXe.Loading. Unreal and Unreal Engine are trademarks or registered trademarks of Epic Games, Inc. in the United States and elsewhere. Other product names belong to their owners. eXe Agent is not affiliated with or endorsed by Epic Games or the AI providers named here.</p></div></footer>
