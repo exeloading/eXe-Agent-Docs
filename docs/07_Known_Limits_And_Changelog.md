@@ -11,6 +11,6 @@
 
 ## Changelog
 
-### 1.0.0
+### 1.0.2
 
 First release, for Unreal Engine 5.8 and 5.9.
