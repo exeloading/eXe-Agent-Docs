@@ -6,7 +6,7 @@ You bring the AI you already use. eXe Agent has no account, no server and no run
 
 | | |
 |---|---|
-| Version | 1.0.0 |
+| Version | 1.0.2 |
 | Unreal Engine | 5.8 (tested with 5.8.4) and 5.9 (tested with 5.9.0) |
 | Platform | Windows 64-bit, editor only |
 | AI | Claude Code or Codex, with your own account there |
